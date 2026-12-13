@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useSettings } from '../../lib/useSettings';
 import { fmtDate } from '../../lib/format';
-import { ScooterArt } from '../../components/ScooterArt';
 import { ManetLogo, MountainBadge } from '../../components/Brand';
 
 export default function Home() {
@@ -32,7 +31,18 @@ export default function Home() {
             </p>
           </div>
           <figure className="poster-art">
-            <ScooterArt />
+            <svg className="poster-rings" viewBox="0 0 1000 700" aria-hidden="true">
+              <g fill="none" stroke="var(--cream)">
+                <ellipse cx="520" cy="380" rx="470" ry="300" strokeWidth="38" />
+                <ellipse cx="520" cy="380" rx="350" ry="222" strokeWidth="26" />
+                <ellipse cx="520" cy="380" rx="235" ry="148" strokeWidth="16" />
+                <ellipse cx="520" cy="380" rx="125" ry="78" strokeWidth="10" />
+              </g>
+            </svg>
+            <img
+              src={`${import.meta.env.BASE_URL}img/tatran-s125-obr1.png`}
+              alt="Skúter Tatran S 125 – ilustrácia z návodu na obsluhu, 1965"
+            />
             <figcaption>Obr. 1. Skúter TATRAN S 125.</figcaption>
           </figure>
           <div className="poster-cta">
