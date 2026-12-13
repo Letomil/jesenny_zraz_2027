@@ -4,6 +4,7 @@ import { supabase } from '../../lib/supabase';
 import { fmtDate, fmtTime, km, mapsLink, money } from '../../lib/format';
 import type { Stop } from '../../lib/types';
 import { MapView, type MapLine, type MapMarker } from '../../components/MapView';
+import { ManetLogo, MountainBadge } from '../../components/Brand';
 
 interface View {
   participant: {
@@ -77,17 +78,18 @@ export default function Participant() {
 
   return (
     <div className="public participant">
-      <header className="hero small">
-        <div className="hero-bands" aria-hidden="true" />
-        <div className="hero-inner">
-          <div className="hero-text">
-            <p className="eyebrow">{event.name}</p>
-            <h1>Ahoj {p.first_name}!</h1>
+      <header className="poster small">
+        <div className="poster-inner">
+          <ManetLogo size={56} color="var(--red)" className="poster-logo" />
+          <div className="poster-head">
+            <MountainBadge title={`Ahoj ${p.first_name}!`} sub={event.name} />
             {event.date_from && (
-              <p className="hero-date">
-                {fmtDate(event.date_from)}
-                {event.place && ` · ${event.place}`}
-              </p>
+              <ul className="poster-facts">
+                <li>
+                  {fmtDate(event.date_from)}
+                  {event.place && ` · ${event.place}`}
+                </li>
+              </ul>
             )}
           </div>
         </div>

@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { supabase, errMsg } from '../../lib/supabase';
 import { useAuth } from '../../lib/auth';
+import { ManetLogo } from '../../components/Brand';
 
 export default function Login() {
   const { session } = useAuth();
@@ -41,11 +42,25 @@ export default function Login() {
 
   return (
     <div className="center-page">
-      <div className="card narrow">
-        <h1>Prihlásenie organizátorov</h1>
+      <div className="card narrow title-page">
+        <p className="title-small">Návod na obsluhu</p>
+        <h1>Zrazu Tatran 2027</h1>
+        <ManetLogo size={96} className="title-logo" />
+        <table className="spec">
+          <tbody>
+            <tr>
+              <td>Určené pre:</td>
+              <td>organizátorov zrazu</td>
+            </tr>
+            <tr>
+              <td>Výrobca:</td>
+              <td>Tatran Manet Klub · Skutr Klub CZ</td>
+            </tr>
+          </tbody>
+        </table>
         {step === 'email' ? (
           <form onSubmit={sendLink}>
-            <p className="muted">Zadaj svoj e-mail. Pošleme ti odkaz a kód na prihlásenie, heslo netreba.</p>
+            <p className="muted">Zadaj svoj e-mail. Pošleme ti odkaz na prihlásenie, heslo netreba.</p>
             <label className="field">
               <span>E-mail</span>
               <input type="email" required autoFocus value={email} onChange={(e) => setEmail(e.target.value)} />
@@ -58,11 +73,11 @@ export default function Login() {
         ) : (
           <form onSubmit={verify}>
             <p>
-              E-mail sme poslali na <b>{email}</b>. Klikni na odkaz v ňom, alebo sem opíš kód z e-mailu (hodí sa, keď
-              e-mail čítaš na inom zariadení).
+              E-mail sme poslali na <b>{email}</b>. Klikni na odkaz <b>Sign in</b> v ňom – otvor ho v tomto istom
+              prehliadači.
             </p>
             <label className="field">
-              <span>Kód z e-mailu</span>
+              <span>Kód z e-mailu (ak ho e-mail obsahuje)</span>
               <input inputMode="numeric" autoComplete="one-time-code" required value={code} onChange={(e) => setCode(e.target.value)} />
             </label>
             {err && <p className="error">{err}</p>}

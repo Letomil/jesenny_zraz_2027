@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Navigate, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../../lib/auth';
+import { ManetLogo, SpeedLines } from '../../components/Brand';
 
 const NAV = [
   { to: '/org', label: 'Prehľad', end: true },
@@ -46,23 +47,29 @@ export default function OrgLayout() {
         <button className="icon menu-btn" onClick={() => setOpen(!open)} aria-label="Menu">
           ☰
         </button>
+        <SpeedLines className="topbar-lines" />
         <span className="brand">
-          Jesenný zraz <b>2027</b> · návod pre organizátorov
+          <span className="brand-small">Návod na obsluhu</span>
+          <span className="brand-script">zraz 2027</span>
         </span>
         <span className="spacer" />
         <span className="who">{organizer.name}</span>
         <button onClick={signOut}>Odhlásiť</button>
+        <ManetLogo size={34} color="var(--cream)" className="topbar-logo" />
       </header>
       <div className="org-body">
         <nav className={'sidenav no-print' + (open ? ' open' : '')} key={loc.pathname} onClick={() => setOpen(false)}>
-          {NAV.map((n) => (
-            <NavLink key={n.to} to={n.to} end={n.end} className="numbered">
-              {n.label}
+          <div className="toc-title">Obsah</div>
+          {NAV.map((n, i) => (
+            <NavLink key={n.to} to={n.to} end={n.end} className="toc">
+              <span>{n.label}</span>
+              <span className="toc-dots" />
+              <span className="toc-num">{i + 1}</span>
             </NavLink>
           ))}
           <hr />
-          <NavLink to="/" target="_blank">
-            Verejná stránka ↗
+          <NavLink to="/" target="_blank" className="toc">
+            <span>Verejná stránka ↗</span>
           </NavLink>
         </nav>
         <main className="content">

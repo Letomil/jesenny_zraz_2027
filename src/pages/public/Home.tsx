@@ -2,25 +2,37 @@ import { Link } from 'react-router-dom';
 import { useSettings } from '../../lib/useSettings';
 import { fmtDate } from '../../lib/format';
 import { ScooterArt } from '../../components/ScooterArt';
-import { CLUBS } from '../../lib/clubs';
+import { ManetLogo, MountainBadge } from '../../components/Brand';
 
 export default function Home() {
   const { settings, loading } = useSettings();
   return (
     <div className="public">
-      <header className="hero">
-        <div className="hero-bands" aria-hidden="true" />
-        <div className="hero-inner">
-          <div className="hero-text">
-            <p className="eyebrow">{settings?.club_name ?? CLUBS}</p>
-            <h1>{settings?.name ?? 'Jesenný zraz historických skútrov 2027'}</h1>
-            {settings?.date_from && (
-              <p className="hero-date">
-                {fmtDate(settings.date_from)}
-                {settings.date_to && settings.date_to !== settings.date_from && ` – ${fmtDate(settings.date_to)}`}
-              </p>
-            )}
-            {settings?.place && <p className="hero-place">{settings.place}</p>}
+      <header className="poster">
+        <div className="poster-inner">
+          <ManetLogo size={74} color="var(--red)" className="poster-logo" />
+          <div className="poster-head">
+            <MountainBadge title={settings?.name ?? 'Jesenný zraz historických skútrov 2027'} />
+            <ul className="poster-facts">
+              {settings?.date_from && (
+                <li>
+                  {fmtDate(settings.date_from)}
+                  {settings.date_to && settings.date_to !== settings.date_from && ` – ${fmtDate(settings.date_to)}`}
+                </li>
+              )}
+              {settings?.place && <li>{settings.place}</li>}
+              <li>pre všetky historické skútre</li>
+            </ul>
+            <p className="poster-script">Tatran Manet Klub</p>
+            <p className="poster-with">
+              v spolupráci so{' '}
+              <a href="https://www.skutrklub.cz/" target="_blank" rel="noreferrer">
+                Skutr Klubom CZ
+              </a>
+            </p>
+          </div>
+          <ScooterArt className="poster-art" />
+          <div className="poster-cta">
             {!loading &&
               (settings?.registration_open ? (
                 <Link to="/prihlaska" className="button primary big">
@@ -30,11 +42,8 @@ export default function Home() {
                 <p className="pill">Prihlasovanie zatiaľ nie je otvorené</p>
               ))}
           </div>
-          <figure className="hero-art">
-            <ScooterArt />
-            <figcaption>Obr. 1 – Skúter pripravený na jesennú jazdu</figcaption>
-          </figure>
         </div>
+        <p className="poster-band">S K Ú T R E &nbsp;•&nbsp; J A Z D A &nbsp;•&nbsp; Z R A Z</p>
       </header>
       <main className="public-main">
         {settings?.intro && <section className="card pre">{settings.intro}</section>}
@@ -45,13 +54,9 @@ export default function Home() {
           </section>
         )}
       </main>
-      <footer className="public-footer">
-        <p>
-          Organizuje <b>Tatran Manet Klub</b> v spolupráci so{' '}
-          <a href="https://www.skutrklub.cz/" target="_blank" rel="noreferrer">
-            Skutr Klubom CZ
-          </a>
-        </p>
+      <footer className="back-cover">
+        <div className="back-stripes" aria-hidden="true" />
+        <p className="back-title">Tatran Manet Klub · Skutr Klub CZ</p>
         <Link to="/org">Pre organizátorov</Link>
       </footer>
     </div>

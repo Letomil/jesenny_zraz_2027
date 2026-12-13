@@ -4,6 +4,7 @@ import { supabase, errMsg } from '../../lib/supabase';
 import { useSettings } from '../../lib/useSettings';
 import { money } from '../../lib/format';
 import { FieldGrid, type FieldDef } from '../../components/ui';
+import { ManetLogo, MountainBadge } from '../../components/Brand';
 
 const fields: FieldDef[] = [
   { key: 'first_name', label: 'Meno', required: true },
@@ -47,9 +48,19 @@ export default function RegistrationForm() {
 
   return (
     <div className="public">
+      <header className="poster small">
+        <div className="poster-inner">
+          <Link to="/" aria-label="Späť na úvod">
+            <ManetLogo size={56} color="var(--red)" className="poster-logo" />
+          </Link>
+          <div className="poster-head">
+            <MountainBadge title="Prihláška na zraz" sub={settings?.name} />
+          </div>
+        </div>
+      </header>
       <main className="public-main">
         <p>
-          <Link to="/">← {settings?.name}</Link>
+          <Link to="/">← Späť na úvod</Link>
         </p>
         {done ? (
           <section className="card">
@@ -77,7 +88,7 @@ export default function RegistrationForm() {
           </section>
         ) : (
           <section className="card">
-            <h1>Prihláška na zraz</h1>
+            <h2>Údaje účastníka</h2>
             <form onSubmit={submit}>
               <FieldGrid fields={fields} value={form} set={(p) => setForm((f) => ({ ...f, ...p }))} />
               {/* pole proti robotom – ľudia ho nevidia */}
