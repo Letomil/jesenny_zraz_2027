@@ -230,6 +230,16 @@ create policy org_update  on public.event_settings for update to authenticated
 create trigger audit before update on public.event_settings
   for each row execute function public.set_audit();
 
+-- Prístup cez Data API (nové Supabase projekty ho už nedávajú automaticky).
+-- Čo kto reálne uvidí, ďalej obmedzujú pravidlá RLS vyššie.
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on
+  public.organizers, public.days, public.attractions, public.routes, public.program_items,
+  public.accommodations, public.rooms, public.registrations, public.tasks
+  to authenticated;
+grant select on public.event_settings to anon, authenticated;
+grant update on public.event_settings to authenticated;
+
 -- ---------------------------------------------------------------------
 -- Verejná prihláška (formulár na webe)
 -- ---------------------------------------------------------------------
