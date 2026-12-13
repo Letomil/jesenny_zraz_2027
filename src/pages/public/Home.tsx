@@ -31,7 +31,10 @@ export default function Home() {
               </a>
             </p>
           </div>
-          <ScooterArt className="poster-art" />
+          <figure className="poster-art">
+            <ScooterArt />
+            <figcaption>Obr. 1. Skúter TATRAN S 125.</figcaption>
+          </figure>
           <div className="poster-cta">
             {!loading &&
               (settings?.registration_open ? (
