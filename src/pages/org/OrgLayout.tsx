@@ -46,7 +46,9 @@ export default function OrgLayout() {
         <button className="icon menu-btn" onClick={() => setOpen(!open)} aria-label="Menu">
           ☰
         </button>
-        <span className="brand">Jesenný zraz 2027 · organizátori</span>
+        <span className="brand">
+          Jesenný zraz <b>2027</b> · návod pre organizátorov
+        </span>
         <span className="spacer" />
         <span className="who">{organizer.name}</span>
         <button onClick={signOut}>Odhlásiť</button>
@@ -54,7 +56,7 @@ export default function OrgLayout() {
       <div className="org-body">
         <nav className={'sidenav no-print' + (open ? ' open' : '')} key={loc.pathname} onClick={() => setOpen(false)}>
           {NAV.map((n) => (
-            <NavLink key={n.to} to={n.to} end={n.end}>
+            <NavLink key={n.to} to={n.to} end={n.end} className="numbered">
               {n.label}
             </NavLink>
           ))}

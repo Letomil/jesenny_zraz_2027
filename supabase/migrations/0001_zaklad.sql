@@ -19,7 +19,7 @@ create table public.organizers (
 create table public.event_settings (
   id                int primary key default 1 check (id = 1),
   name              text not null default 'Jesenný zraz historických skútrov 2027',
-  club_name         text default 'Tatran Manet Klub Piešťany',
+  club_name         text default 'Tatran Manet Klub · Skutr Klub CZ',
   date_from         date,
   date_to           date,
   place             text,

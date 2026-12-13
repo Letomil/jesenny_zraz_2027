@@ -1,6 +1,6 @@
 # Jesenný zraz historických skútrov 2027
 
-Web na organizáciu jesenného zrazu, ktorý organizuje **Tatran Manet Klub Piešťany**.
+Web na organizáciu jesenného zrazu, ktorý organizuje **Tatran Manet Klub** v spolupráci so **Skutr Klubom CZ** (<https://www.skutrklub.cz/>).
 
 🌐 <https://letomil.github.io/jesenny_zraz_2027/>
 

@@ -78,15 +78,18 @@ export default function Participant() {
   return (
     <div className="public participant">
       <header className="hero small">
+        <div className="hero-bands" aria-hidden="true" />
         <div className="hero-inner">
-          <p className="eyebrow">{event.name}</p>
-          <h1>Ahoj {p.first_name}!</h1>
-          {event.date_from && (
-            <p>
-              {fmtDate(event.date_from)}
-              {event.place && ` · ${event.place}`}
-            </p>
-          )}
+          <div className="hero-text">
+            <p className="eyebrow">{event.name}</p>
+            <h1>Ahoj {p.first_name}!</h1>
+            {event.date_from && (
+              <p className="hero-date">
+                {fmtDate(event.date_from)}
+                {event.place && ` · ${event.place}`}
+              </p>
+            )}
+          </div>
         </div>
       </header>
       <main className="public-main">
