@@ -1,0 +1,19 @@
+# Bezplatný Supabase projekt sa po 7 dňoch nečinnosti uspí. Toto ho 2× týždenne „pingne“.
+name: Supabase keep-alive
+
+on:
+  schedule:
+    - cron: '17 6 * * 1,4'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping
+        env:
+          URL: ${{ vars.VITE_SUPABASE_URL }}
+          KEY: ${{ vars.VITE_SUPABASE_KEY }}
+        run: |
+          if [ -z "$URL" ]; then echo "Supabase ešte nie je nastavený, preskakujem."; exit 0; fi
+          curl -fsS "$URL/rest/v1/event_settings?select=id" -H "apikey: $KEY"
