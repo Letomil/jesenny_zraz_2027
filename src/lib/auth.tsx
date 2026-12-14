@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import type { Session } from '@supabase/supabase-js';
-import { supabase } from './supabase';
+import { supabase, linkSessionReady } from './supabase';
 import type { Organizer } from './types';
 
 interface AuthState {
@@ -24,18 +24,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [orgLoading, setOrgLoading] = useState(true);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session);
-      setSessionReady(true);
-    });
-    const { data: sub } = supabase.auth.onAuthStateChange((event, s) => {
+    // najprv dokonči prihlásenie z odkazu v e-maile, až potom zisťuj reláciu
+    linkSessionReady
+      .then(() => supabase.auth.getSession())
+      .then(({ data }) => {
+        setSession(data.session);
+        setSessionReady(true);
+      });
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, s) => {
       setSession(s);
-      setSessionReady(true);
-      // Po kliknutí na odkaz z e-mailu (?code=...) presmeruj do administrácie
-      if (event === 'SIGNED_IN' && window.location.search.includes('code=')) {
-        window.history.replaceState(null, '', window.location.pathname + '#/org');
-        window.dispatchEvent(new PopStateEvent('popstate'));
-      }
     });
     return () => sub.subscription.unsubscribe();
   }, []);

@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { supabase, errMsg } from '../../lib/supabase';
+import { supabase, errMsg, linkError } from '../../lib/supabase';
 import { useAuth } from '../../lib/auth';
 import { ManetLogo } from '../../components/Brand';
 
@@ -11,7 +11,7 @@ export default function Login() {
   const [code, setCode] = useState('');
   const [step, setStep] = useState<'email' | 'code'>('email');
   const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState<string | null>(null);
+  const [err, setErr] = useState<string | null>(linkError);
 
   useEffect(() => {
     if (session) nav('/org', { replace: true });
@@ -73,8 +73,8 @@ export default function Login() {
         ) : (
           <form onSubmit={verify}>
             <p>
-              E-mail sme poslali na <b>{email}</b>. Klikni na odkaz <b>Sign in</b> v ňom – otvor ho v tomto istom
-              prehliadači.
+              E-mail sme poslali na <b>{email}</b>. Klikni v ňom na odkaz <b>Log In</b> – môžeš ho otvoriť aj na
+              mobile alebo v inom prehliadači. Ak e-mail nepríde do pár minút, pozri spam.
             </p>
             <label className="field">
               <span>Kód z e-mailu (ak ho e-mail obsahuje)</span>
