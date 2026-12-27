@@ -16,11 +16,11 @@ export default function Home() {
               {settings?.date_from && (
                 <li>
                   {fmtDate(settings.date_from)}
-                  {settings.date_to && settings.date_to !== settings.date_from && ` – ${fmtDate(settings.date_to)}`}
+                  {settings.date_to && settings.date_to !== settings.date_from && `\u00a0– ${fmtDate(settings.date_to)}`}
                 </li>
               )}
               {settings?.place && <li>{settings.place}</li>}
-              <li>pre všetky historické skútre</li>
+              <li>pre všetky československé historické skútre</li>
             </ul>
             <p className="poster-script">Tatran Manet Klub</p>
             <p className="poster-with">

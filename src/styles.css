@@ -334,7 +334,7 @@ table.compare td.over { background: #f3cdbd; color: var(--red-dark); }
 .mountain-badge h1 { font-size: 2.2rem; margin: .4rem 0 0; color: var(--cream); letter-spacing: .03em; }
 .mountain-badge p { margin: .3rem 0 0; font: 700 .8rem var(--font-head); font-stretch: 112%; text-transform: uppercase; letter-spacing: .1em; }
 .poster-facts { list-style: none; padding: 0; margin: .8rem 0 0; font: 800 .95rem var(--font-head); font-stretch: 112%; text-transform: uppercase; letter-spacing: .03em; }
-.poster-facts li { padding: .1rem 0; }
+.poster-facts li { padding: .1rem 0; text-wrap: balance; }
 .poster-script { font: 2.3rem/1.1 var(--font-script); margin: .6rem 0 0; }
 .poster-with { margin: 0; font-weight: 600; }
 .poster-with a { color: var(--ink); }
