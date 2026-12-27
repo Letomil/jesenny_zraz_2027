@@ -29,6 +29,9 @@ export interface EventSettings {
   payment_note: string | null;
   registration_open: boolean;
   avg_speed_kmh: number;
+  base_lat: number | null;
+  base_lng: number | null;
+  day_limit_hours: number;
 }
 
 export interface Day extends Audit {
@@ -50,6 +53,10 @@ export interface Attraction extends Audit {
   contact_email: string | null;
   price: number | null;
   deposit: number | null;
+  /** odhadovaný čas na mieste v minútach */
+  visit_minutes: number | null;
+  /** vstupné na osobu; `price` je cena celkom pre celý zraz */
+  entry_fee: number | null;
   status: Status;
   responsible: string | null;
   notes: string | null;
@@ -60,6 +67,8 @@ export interface Stop {
   lat: number;
   lng: number;
   attraction_id?: string | null;
+  /** štart alebo cieľ na základni zrazu */
+  base?: 'start' | 'end';
 }
 
 export interface Route extends Audit {
@@ -71,6 +80,8 @@ export interface Route extends Audit {
   geometry: [number, number][] | null;
   distance_km: number | null;
   routed: boolean;
+  /** víťaz na deň day_id; len taký môže byť is_public */
+  selected: boolean;
   is_public: boolean;
   notes: string | null;
 }

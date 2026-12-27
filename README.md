@@ -9,8 +9,8 @@ Web na organizáciu jesenného zrazu, ktorý organizuje **Tatran Manet Klub** v 
 **Pre organizátorov** (`#/org`, prihlásenie e-mailom bez hesla, len pre schválených ľudí)
 - **Prehľad**: počty prihlásených, platby, obsadenosť lôžok, úlohy, nedohodnuté atrakcie, súčty tričiek
 - **Harmonogram**: program po dňoch, prepojený s atrakciami a trasami, dá sa vytlačiť
-- **Atrakcie**: bod na mape, stav (návrh / dohodnuté / zaplatené / zrušené), kontakt, cena, záloha, kto to má na starosti
-- **Trasy**: zastávky v poradí, kilometre po cestách bez diaľnic, odhad času jazdy kolóny
+- **Atrakcie**: bod na mape, stav (návrh / dohodnuté / zaplatené / zrušené), kontakt, čas na mieste, vstupné, cena, záloha, kto to má na starosti
+- **Trasy**: varianty okruhov naklikané z atrakcií, kilometre po cestách bez diaľnic, celkový čas a vstupné, porovnanie a výber na deň
 - **Prihlášky**: verejný formulár, ručné pridanie, platby, export do Excelu
 - **Ubytovanie**: ubytovne a izby, prideľovanie ľudí do izieb
 - **Úlohy**: kto čo robí a dokedy

@@ -32,7 +32,8 @@ export default function Dashboard() {
   const liveAttr = attractions.rows.filter((a) => a.status !== 'zrusene');
   const notAgreed = liveAttr.filter((a) => a.status === 'navrh');
   const costs = liveAttr.reduce((s, a) => s + Number(a.price || 0), 0);
-  const totalKm = routes.rows.reduce((s, r) => s + Number(r.distance_km || 0), 0);
+  const chosen = routes.rows.filter((r) => r.selected);
+  const totalKm = chosen.reduce((s, r) => s + Number(r.distance_km || 0), 0);
 
   return (
     <div>
@@ -62,7 +63,11 @@ export default function Dashboard() {
         />
         <Stat label="Otvorené úlohy" value={open.length} sub={`${overdue.length} po termíne · ${mine.length} mojich`} tone={overdue.length ? 'bad' : undefined} />
         <Stat label="Atrakcie" value={liveAttr.length} sub={`${notAgreed.length} ešte nedohodnutých · náklady ${money(costs)}`} />
-        <Stat label="Trasy" value={routes.rows.length} sub={`spolu ${km(totalKm)}`} />
+        <Stat
+          label="Varianty okruhov"
+          value={routes.rows.length}
+          sub={chosen.length ? `vybrané ${chosen.length} · spolu ${km(totalKm)}` : 'zatiaľ nie je vybraný žiadny'}
+        />
       </div>
 
       <div className="two-col">

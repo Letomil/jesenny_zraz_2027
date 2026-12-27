@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useTable } from '../../lib/useTable';
-import { money, STATUS, toOptions } from '../../lib/format';
+import { entryFee, fmtDuration, money, STATUS, toOptions } from '../../lib/format';
 import type { Attraction, Organizer } from '../../lib/types';
 import { Badge, EditModal, ErrorBox, Loading, UpdatedBy, type FieldDef } from '../../components/ui';
 import { LocationPicker, MapView } from '../../components/MapView';
@@ -33,14 +33,16 @@ export default function Attractions() {
     { key: 'contact_name', label: 'Kontaktná osoba' },
     { key: 'contact_phone', label: 'Telefón', type: 'tel' },
     { key: 'contact_email', label: 'E-mail', type: 'email' },
-    { key: 'price', label: 'Cena celkom (€)', type: 'number' },
-    { key: 'deposit', label: 'Záloha (€)', type: 'number' },
     {
       key: 'responsible',
       label: 'Má na starosti',
       type: 'select',
       options: orgs.rows.map((o) => ({ value: o.email, label: o.name })),
     },
+    { key: 'visit_minutes', label: 'Odhadovaný čas na mieste (min)', type: 'number', min: 0, step: 1, hint: 'počíta sa do dĺžky okruhu' },
+    { key: 'entry_fee', label: 'Vstupné na osobu (€)', type: 'number', min: 0, hint: 'ak je zadarmo, zadaj 0' },
+    { key: 'price', label: 'Cena celkom (€)', type: 'number', hint: 'čo platí organizátor za celý zraz' },
+    { key: 'deposit', label: 'Záloha (€)', type: 'number' },
     { key: 'notes', label: 'Poznámky (dohodnuté podmienky, otváracie hodiny…)', type: 'textarea', full: true },
   ];
 
@@ -70,7 +72,7 @@ export default function Attractions() {
         </span>
       </div>
       <ErrorBox error={error} />
-      <div className="split">
+      <div className="split attractions">
         <div className="table-wrap">
           {loading ? (
             <Loading />
@@ -79,9 +81,10 @@ export default function Attractions() {
               <thead>
                 <tr>
                   <th>Názov</th>
+                  <th className="num">Čas a vstupné</th>
                   <th>Stav</th>
                   <th>Kontakt</th>
-                  <th className="num">Cena</th>
+                  <th className="num">Cena celkom</th>
                   <th>Má na starosti</th>
                 </tr>
               </thead>
@@ -99,6 +102,11 @@ export default function Attractions() {
                       <br />
                       <small className="muted">{a.category}</small> <UpdatedBy by={a.updated_by} at={a.updated_at} />
                     </td>
+                    <td className="num nowrap">
+                      {a.visit_minutes == null ? <small className="error-text">chýba čas</small> : fmtDuration(a.visit_minutes)}
+                      <br />
+                      <small className="muted">{a.entry_fee == null ? 'vstupné ?' : Number(a.entry_fee) ? `${money(a.entry_fee)} / os.` : entryFee(0)}</small>
+                    </td>
                     <td>
                       <Badge {...STATUS[a.status]} />
                     </td>
@@ -113,7 +121,7 @@ export default function Attractions() {
                         </>
                       )}
                     </td>
-                    <td className="num">
+                    <td className="num nowrap">
                       {money(a.price)}
                       {a.deposit != null && (
                         <>
@@ -127,7 +135,7 @@ export default function Attractions() {
                 ))}
                 {filtered.length === 0 && (
                   <tr>
-                    <td colSpan={5} className="muted">
+                    <td colSpan={6} className="muted">
                       Zatiaľ tu nič nie je.
                     </td>
                   </tr>

@@ -4,6 +4,7 @@ import { useSettings } from '../../lib/useSettings';
 import { supabase, errMsg } from '../../lib/supabase';
 import type { EventSettings, Organizer } from '../../lib/types';
 import { EditModal, ErrorBox, FieldGrid, type FieldDef } from '../../components/ui';
+import { LocationPicker } from '../../components/MapView';
 
 const settingsFields: FieldDef[] = [
   { key: 'name', label: 'Názov zrazu', required: true, full: true },
@@ -17,6 +18,7 @@ const settingsFields: FieldDef[] = [
   { key: 'iban', label: 'IBAN na platby' },
   { key: 'payment_note', label: 'Pokyny k platbe', type: 'textarea', full: true, placeholder: 'do správy pre prijímateľa uveď meno a priezvisko' },
   { key: 'avg_speed_kmh', label: 'Priemerná rýchlosť kolóny (km/h)', type: 'number', hint: 'na odhad času jazdy' },
+  { key: 'day_limit_hours', label: 'Limit dňa pre okruh (hodiny)', type: 'number', required: true, min: 0.5, max: 24, hint: 'jazda + zastávky; dlhší variant dostane upozornenie' },
   { key: 'registration_open', label: 'Prihlasovanie je otvorené', type: 'checkbox', full: true },
 ];
 
@@ -86,6 +88,15 @@ export default function Settings() {
         <h2>Zraz</h2>
         <form onSubmit={saveSettings}>
           <FieldGrid fields={settingsFields} value={form} set={(p) => setForm((f) => ({ ...f, ...p }))} />
+          <h4>Základňa zrazu na mape</h4>
+          <p className="muted small">Odtiaľto štartujú a sem sa vracajú všetky nové varianty okruhov.</p>
+          {form.id && (
+            <LocationPicker
+              lat={form.base_lat}
+              lng={form.base_lng}
+              onChange={(base_lat, base_lng) => setForm((f) => ({ ...f, base_lat, base_lng }))}
+            />
+          )}
           <ErrorBox error={err} />
           <div className="actions">
             {msg && <span className="ok-text">{msg}</span>}

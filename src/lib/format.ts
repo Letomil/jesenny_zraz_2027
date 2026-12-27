@@ -27,6 +27,9 @@ export const toOptions = <K extends string>(l: Labels<K>) =>
 export const money = (n: number | null | undefined) =>
   n == null ? '—' : Number(n).toLocaleString('sk-SK', { style: 'currency', currency: 'EUR' });
 
+/** Vstupné na osobu: 0 je zadarmo, prázdne je nezadané. */
+export const entryFee = (n: number | null | undefined) => (n != null && Number(n) === 0 ? 'zadarmo' : money(n));
+
 export const km = (n: number | null | undefined) =>
   n == null ? '—' : `${Number(n).toLocaleString('sk-SK', { maximumFractionDigits: 1 })} km`;
 
@@ -40,12 +43,17 @@ export const fmtDate = (d: string | null | undefined, long = true) =>
 
 export const fmtShortDate = (d: string | null | undefined) => fmtDate(d, false);
 
+/** „sobota 4. 9.“ */
+export const fmtDay = (d: string) =>
+  new Date(d.slice(0, 10) + 'T00:00:00').toLocaleDateString('sk-SK', { weekday: 'long', day: 'numeric', month: 'numeric' });
+
 export const fmtTime = (t: string | null | undefined) => (t ? t.slice(0, 5) : '');
 
 export const fmtDuration = (minutes: number) => {
-  const h = Math.floor(minutes / 60);
-  const m = Math.round(minutes % 60);
-  return h ? `${h} h ${m} min` : `${m} min`;
+  const total = Math.round(minutes);
+  const h = Math.floor(total / 60);
+  const m = total % 60;
+  return h ? (m ? `${h} h ${m} min` : `${h} h`) : `${m} min`;
 };
 
 export const fmtStamp = (s: string | null | undefined) =>

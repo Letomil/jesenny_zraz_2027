@@ -28,7 +28,7 @@ export default function Schedule() {
       type: 'select',
       options: attractions.rows.map((a) => ({ value: a.id, label: a.name })),
     },
-    { key: 'route_id', label: 'Trasa (jazda)', type: 'select', options: routes.rows.map((r) => ({ value: r.id, label: r.name })) },
+    { key: 'route_id', label: 'Trasa (jazda)', type: 'select', options: routes.rows.map((r) => ({ value: r.id, label: r.selected ? r.name : `${r.name} (nevybraný variant)` })) },
     { key: 'responsible', label: 'Má na starosti', type: 'select', options: orgs.rows.map((o) => ({ value: o.email, label: o.name })) },
     { key: 'is_public', label: 'Ukázať účastníkom', type: 'checkbox' },
   ];

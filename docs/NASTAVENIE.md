@@ -12,6 +12,7 @@ Celé to zaberie asi 20 minút. Potrebuješ účet na GitHube (už máš) a zalo
    - Plan: **Free**
 3. Po vytvorení otvor **SQL Editor** → **New query**. Vlož celý obsah súboru
    [`supabase/migrations/0001_zaklad.sql`](../supabase/migrations/0001_zaklad.sql) a stlač **Run**.
+   Potom rovnako spusti [`0002_varianty_okruhov.sql`](../supabase/migrations/0002_varianty_okruhov.sql).
 4. V tom istom SQL editore pridaj seba ako prvého správcu (zmeň e-mail a meno):
    ```sql
    insert into organizers (email, name, is_admin) values ('tvoj@email.sk', 'Tvoje Meno', true);
@@ -60,7 +61,25 @@ Bez tohto kroku sa trasy počítajú vzdušnou čiarou. S ním sa rátajú po ce
    [`supabase/functions/route/index.ts`](../supabase/functions/route/index.ts) → **Deploy**.
 4. V detaile funkcie **Settings** vypni **Verify JWT** (funkcia si overuje organizátora sama) a ulož.
 
-## 4. Lokálny vývoj (nepovinné)
+## 4. Atrakcie a varianty okruhov (aktualizácia databázy)
+
+Databáza vytvorená len z `0001_zaklad.sql` potrebuje ešte tento krok. Bez neho nejde uložiť atrakciu, variant ani nastavenia.
+
+1. Otvor súbor [`0002_varianty_okruhov.sql`](../supabase/migrations/0002_varianty_okruhov.sql) a skopíruj celý jeho obsah
+   (na GitHube ikona **Copy raw file** vpravo nad textom).
+2. Prihlás sa na <https://supabase.com/dashboard> a klikni na projekt `jesenny-zraz-2027`.
+3. V ľavom menu klikni na **SQL Editor**. Je to stránka s veľkým prázdnym poľom, do ktorého sa píšu príkazy pre databázu.
+   Ak v poli už niečo je, klikni na **+** a **New query**.
+4. Klikni do poľa, vlož text (Ctrl+V) a stlač zelené **Run** (alebo Ctrl+Enter).
+5. Dole sa má objaviť **Success. No rows returned**. Ak je tam červená chyba, nič sa nezmenilo; skopíruj ju a pošli ďalej.
+
+Skript nič nemaže a dá sa spustiť aj opakovane. Doterajšie trasy ostanú, len sa skryjú pred účastníkmi, kým ich niekto
+nevyberie na konkrétny deň. Potom na stránke:
+
+- V **Nastaveniach** zadaj bod základne na mape a skontroluj limit dňa (predvolene 7 hodín).
+- V **Harmonograme** musia byť pridané dni zrazu, na ne sa vyberajú víťazné okruhy.
+
+## 5. Lokálny vývoj (nepovinné)
 
 ```powershell
 npm install

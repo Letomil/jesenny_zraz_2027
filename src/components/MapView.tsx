@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode, type KeyboardEvent } from 'react';
-import { MapContainer, TileLayer, Marker, Polyline, Popup, useMap, useMapEvents } from 'react-leaflet';
+import { MapContainer, TileLayer, Marker, Polyline, Popup, Tooltip, useMap, useMapEvents } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 
@@ -12,7 +12,10 @@ export interface MapMarker {
   color?: string;
   label?: string | number;
   small?: boolean;
+  /** väčší znak v bode (napr. ⌂ namiesto čísla) */
+  symbol?: boolean;
   popup?: ReactNode;
+  tooltip?: string;
   onClick?: () => void;
 }
 
@@ -26,11 +29,11 @@ export interface MapLine {
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-function pinIcon(color = '#c2410c', label: string | number = '', small = false) {
+function pinIcon(color = '#c2410c', label: string | number = '', small = false, symbol = false) {
   const size = small ? 16 : 26;
   return L.divIcon({
     className: 'pin-wrap',
-    html: `<div class="pin${small ? ' small' : ''}" style="background:${esc(color)}">${esc(String(label))}</div>`,
+    html: `<div class="pin${small ? ' small' : ''}${symbol ? ' symbol' : ''}" style="background:${esc(color)}">${esc(String(label))}</div>`,
     iconSize: [size, size],
     iconAnchor: [size / 2, size / 2],
     popupAnchor: [0, -size / 2],
@@ -93,10 +96,11 @@ export function MapView({
         <Marker
           key={m.id}
           position={[m.lat, m.lng]}
-          icon={pinIcon(m.color, m.label, m.small)}
+          icon={pinIcon(m.color, m.label, m.small, m.symbol)}
           eventHandlers={m.onClick ? { click: m.onClick } : undefined}
         >
           {m.popup && <Popup>{m.popup}</Popup>}
+          {m.tooltip && <Tooltip direction="top">{m.tooltip}</Tooltip>}
         </Marker>
       ))}
       {onMapClick && <ClickHandler onClick={onMapClick} />}

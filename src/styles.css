@@ -218,7 +218,6 @@ table.spec td + td { border: 0; }
 .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; }
 
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.2rem; align-items: start; }
-.split.routes { grid-template-columns: minmax(320px, 430px) minmax(0, 1fr); }
 .split.acc { grid-template-columns: minmax(0, 1fr) 290px; }
 .split > .map { position: sticky; top: 78px; }
 
@@ -233,6 +232,7 @@ table.spec td + td { border: 0; }
   color: #fff; font: 800 12px var(--font-head); display: flex; align-items: center; justify-content: center;
 }
 .pin.small { width: 16px; height: 16px; font-size: 9px; }
+.pin.symbol { font-size: 20px; line-height: 1; }
 .pin.inline { display: inline-flex; width: 24px; height: 24px; flex-shrink: 0; }
 .picker { display: flex; flex-direction: column; gap: .5rem; }
 .hits { list-style: none; margin: 0; padding: 0; max-height: 160px; overflow-y: auto; border: 1.5px solid var(--rule); background: #fbf5e3; }
@@ -241,8 +241,53 @@ table.spec td + td { border: 0; }
 
 ol.stops { list-style: none; padding: 0; margin: 0 0 .6rem; }
 ol.stops li { display: flex; align-items: center; gap: .45rem; padding: .3rem 0; border-bottom: 1px dotted var(--rule); }
-.route-summary { border: 1.5px solid var(--ink); background: var(--paper-3); padding: .6rem .8rem; margin-top: .9rem; }
-.route-summary b { font: 800 1.5rem var(--font-head); font-stretch: 112%; }
+
+/* varianty okruhov */
+.nowrap { white-space: nowrap; }
+.note { margin: .5rem 0; padding: .4rem .7rem; border-left: 6px solid var(--orange); background: var(--paper-3); font-size: .92rem; }
+.note.bad { border-left-color: var(--red); background: #f3cdbd; }
+.split.attractions { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+.split.variant { grid-template-columns: minmax(320px, 430px) minmax(0, 1fr); }
+.variant-side { order: 2; position: sticky; top: 72px; }
+.variant-summary { border: 1.5px solid var(--ink); background: var(--paper-2); margin-bottom: .5rem; }
+.variant-summary .note { margin: 0; border-top: 1px solid var(--rule); }
+.v-stats { display: grid; grid-template-columns: 1.7fr 1fr 1.1fr 1.1fr 1.1fr; }
+.v-stats > div { padding: .45rem .55rem; border-left: 1px solid #cdb98f; }
+.v-stats > div:first-child { border-left: 0; }
+.v-stats span { display: block; font: 700 .64rem var(--font-head); font-stretch: 112%; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); white-space: nowrap; }
+.v-stats b { font: 800 .95rem var(--font-head); font-stretch: 100%; white-space: nowrap; }
+.v-stats .v-total { background: var(--ok); color: #fff; }
+.v-stats .v-total span { color: inherit; }
+.v-stats .v-total b { font-size: 1.25rem; white-space: normal; }
+.v-stats .v-total.partial { background: var(--warn); }
+.v-stats .v-total.over { background: var(--red); }
+.route-state { margin: 0 0 .5rem; }
+.name-color { grid-template-columns: 1fr 70px; }
+.variant-edit h4:first-of-type { margin-top: .9rem; }
+.picks { list-style: none; margin: .4rem 0 0; padding: 0; max-height: 340px; overflow-y: auto; border: 1.5px solid var(--rule); background: #fbf5e3; }
+.picks li { border-bottom: 1px dotted var(--rule); }
+.picks li:last-child { border-bottom: 0; }
+.picks li.muted { padding: .5rem .7rem; }
+.picks button {
+  width: 100%; display: flex; align-items: center; gap: .5rem; border: 0; background: none; padding: .45rem .6rem; text-align: left;
+  font: 1rem var(--font-serif); text-transform: none; letter-spacing: 0;
+}
+.picks button:hover:not(:disabled) { background: #f6e5bd; }
+.picks button.on { background: #f6e5bd; font-weight: 700; }
+.picks .pin i { color: var(--ink); font-style: normal; font-size: 1rem; }
+.picks small { color: var(--muted); font-weight: 400; text-align: right; }
+
+table.compare td.num { white-space: nowrap; }
+table.compare td.num small { display: block; }
+table.compare th, table.compare td { padding: .5rem .55rem; }
+table.compare .v-name { min-width: 200px; }
+table.compare .v-name button.link { text-align: left; }
+table.compare .v-copy { float: right; margin-left: .6rem; }
+table.compare .v-day { width: 1%; }
+table.compare tr.winner { background: #f6e5bd; box-shadow: inset 6px 0 0 var(--ok); }
+table.compare td.over { background: #f3cdbd; color: var(--red-dark); }
+.v-day select { min-width: 125px; padding: .3rem .4rem; }
+.v-day .check { margin-top: .35rem; white-space: nowrap; }
 
 /* ubytovanie */
 .rooms { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: .7rem; }
@@ -316,7 +361,7 @@ ol.stops li { display: flex; align-items: center; gap: .45rem; padding: .3rem 0;
 .timeline .time { font: 800 1rem var(--font-head); font-stretch: 112%; color: var(--red-dark); min-width: 3.3rem; }
 
 @media (max-width: 900px) {
-  .split, .split.routes, .split.acc { grid-template-columns: 1fr; }
+  .split, .split.attractions, .split.acc { grid-template-columns: 1fr; }
   .split > .map { position: static; }
   .menu-btn { display: inline-block; }
   .topbar .who, .topbar-lines, .brand-small { display: none; }
@@ -324,6 +369,33 @@ ol.stops li { display: flex; align-items: center; gap: .45rem; padding: .3rem 0;
   .sidenav.open { display: flex; }
   .content { padding: 1rem; }
   .grid { grid-template-columns: 1fr; }
+  .grid.name-color { grid-template-columns: 1fr 70px; }
+
+  /* úprava variantu: súhrn drží hore, pod ním mapa a zoznam */
+  .split.variant { display: flex; flex-direction: column; align-items: stretch; gap: .6rem; }
+  .variant-side { display: contents; }
+  .variant-summary { position: sticky; top: 51px; z-index: 900; margin: 0; }
+  .route-state { margin: 0; }
+  .split.variant .map { height: 280px !important; }
+  .v-stats { grid-template-columns: repeat(4, 1fr); }
+  .v-stats .v-total { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; }
+  .v-stats > div { padding: .3rem .45rem; }
+  .v-stats > div:nth-child(2) { border-left: 0; }
+  .v-stats span { font-size: .56rem; letter-spacing: .03em; }
+  .v-stats b { font-size: .82rem; }
+
+  /* porovnanie: každý variant ako karta */
+  table.compare, table.compare tbody { display: block; }
+  table.compare thead { display: none; }
+  table.compare tr { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1.5px solid var(--ink); }
+  table.compare tr:last-child { border-bottom: 0; }
+  table.compare td { border: 0; border-bottom: 1px solid #cdb98f; padding: .4rem .6rem; }
+  table.compare td.num { text-align: left; white-space: normal; }
+  table.compare td[data-label]::before {
+    content: attr(data-label); display: block; font: 700 .6rem var(--font-head); text-transform: uppercase; letter-spacing: .05em; color: var(--muted);
+  }
+  table.compare td.v-name { grid-column: 1 / -1; }
+  table.compare td.v-day { grid-column: 1 / -1; width: auto; }
   .poster-inner { grid-template-columns: 1fr; grid-template-areas: 'logo' 'head' 'art' 'cta'; }
   .poster.small .poster-inner { grid-template-columns: 1fr; grid-template-areas: 'logo' 'head'; }
   .poster-cta { text-align: center; }

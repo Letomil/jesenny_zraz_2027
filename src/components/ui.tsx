@@ -51,6 +51,9 @@ export interface FieldDef {
   full?: boolean;
   placeholder?: string;
   hint?: string;
+  min?: number;
+  max?: number;
+  step?: number;
 }
 
 type Value = string | number | boolean | null | undefined;
@@ -90,7 +93,9 @@ export function Field({ def, value, onChange }: { def: FieldDef; value: Value; o
     input = (
       <input
         type="number"
-        step="any"
+        step={def.step ?? 'any'}
+        min={def.min}
+        max={def.max}
         value={str}
         required={def.required}
         placeholder={def.placeholder}
