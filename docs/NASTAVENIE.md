@@ -53,7 +53,8 @@ Potom **Actions → Nasadenie na GitHub Pages → Run workflow**. O minútu-dve 
 
 Bez tohto kroku sa trasy počítajú vzdušnou čiarou. S ním sa rátajú po cestách a bez diaľnic.
 
-1. Zaregistruj sa na <https://openrouteservice.org/dev/#/signup> (zadarmo) → **Dashboard → Request a token** (Standard).
+1. Zaregistruj sa na <https://openrouteservice.org/dev/#/signup> (zadarmo). Ak sa registračná stránka zobrazí prázdna,
+   prihlás sa cez **GitHub**. Potom **Dashboard → Request a token** (Standard).
 2. V Supabase: **Edge Functions → Secrets** → pridaj `ORS_API_KEY` = tvoj token.
 3. **Edge Functions → Deploy a new function → Via Editor**, názov `route`, vlož obsah súboru
    [`supabase/functions/route/index.ts`](../supabase/functions/route/index.ts) → **Deploy**.

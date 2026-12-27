@@ -33,7 +33,7 @@ Deno.serve(async (req) => {
     if (!key) return json({ error: 'Na serveri chýba ORS_API_KEY.' }, 500);
 
     // 3) OpenRouteService – auto, bez diaľnic
-    const r = await fetch('https://api.openrouteservice.org/v2/directions/driving-car/geojson', {
+    const r = await fetch('https://api.heigit.org/openrouteservice/v2/directions/driving-car/geojson', {
       method: 'POST',
       headers: { Authorization: key, 'Content-Type': 'application/json', Accept: 'application/geo+json' },
       body: JSON.stringify({
